@@ -14,7 +14,8 @@ on:
 
 jobs:
   create-release-draft:
-    runs-on: ubuntu-latest
+    # playwright-webkit 1.57.0 has no WebKit build for Ubuntu 26.04 (now ubuntu-latest), so npm ci fails there.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check Tag
         id: prep
